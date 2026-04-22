@@ -1,0 +1,129 @@
+
+% 1. Столбчатая диаграмма без промежутков
+t = linspace(-1, 1, 50);
+x = cos(t) .* exp(-t);
+bar(t, x, 'BarWidth', 1);
+title('x(t) = cos(t) * e^{-t}');
+xlabel('t');
+ylabel('x');
+grid on;
+% 2. Круговая диаграмма с отдельным сектором для минимального значения
+x = [5 2 8 3 9 1 4]; % пример вектора
+[~, idx_min] = max(-x); % номер минимального элемента
+% Или直接用 min: [val_min, idx_min] = min(x)
+
+explode = zeros(size(x));
+explode(idx_min) = 1;
+pie(x, explode);
+title('Круговая диаграмма с выделением минимального сектора');
+% 3. Звёздочки в центрах интервалов
+data = rand(1, 10);
+centers = 1:10;
+bar(centers, data);
+hold on;
+plot(centers, data, 'r*', 'MarkerSize', 10);
+hold off;
+title('Столбцы и звёздочки в центрах интервалов');
+xlabel('Интервал');
+ylabel('Значение');
+% 4. Графики f(x) = e^{x^5} * cos^2 x и g(x) = 5*e^{-x}*sin^2 x
+x = linspace(-2*pi, 2*pi, 500);
+f = exp(x.^5) .* (cos(x)).^2;
+g = 5 * exp(-x) .* (sin(x)).^2;
+
+figure;
+plot(x, f, 'b-', 'LineWidth', 1.5); hold on;
+plot(x, g, 'r--', 'LineWidth', 1.5);
+legend('f(x) = e^{x^5} cos^2 x', 'g(x) = 5 e^{-x} sin^2 x');
+xlabel('x');
+ylabel('y');
+title('Сравнение функций f(x) и g(x)');
+grid on;
+hold off;
+% 5. Сравнение двух функций
+x = linspace(0.1, 5, 400);
+f = 1 ./ (x.^3);
+F = 1000 * (x + 0.2).^(-4);
+
+figure;
+plot(x, f, 'b-', 'LineWidth', 1.5); hold on;
+plot(x, F, 'r--', 'LineWidth', 1.5);
+legend('f(x) = 1/x^3', 'F(x) = 1000 (x+0.2)^{-4}');
+xlabel('x');
+ylabel('y');
+title('Сравнение функций');
+grid on;
+hold off;
+% 6. f(x) = log(0.7*x) и g(x) = cos(log x) в логарифмическом масштабе по x
+x = linspace(0.1, 5, 500);
+f = log(0.7 * x);
+g = cos(log(x));
+
+figure;
+semilogx(x, f, 'b-', 'LineWidth', 1.5); hold on;
+semilogx(x, g, 'r--', 'LineWidth', 1.5);
+legend('f(x) = log(0.7x)', 'g(x) = cos(log x)');
+xlabel('x (лог. шкала)');
+ylabel('y');
+title('Графики в логарифмическом масштабе по x');
+grid on;
+hold off;
+% 7. Кусочная функция y(x)
+x1 = linspace(-pi, -pi/2, 100);
+y1 = pi - sin(x1);
+
+x2 = linspace(-pi/2, pi/2, 100);
+y2 = pi - abs(x2);
+
+x3 = linspace(pi/2, pi, 100);
+y3 = pi - sin(x3).^3;
+
+x_all = [x1, x2, x3];
+y_all = [y1, y2, y3];
+
+figure;
+plot(x_all, y_all, 'b-', 'LineWidth', 1.5);
+xlabel('x');
+ylabel('y');
+title('Кусочная функция');
+grid on;
+% 8. Поверхность z(x,y)
+x = linspace(-1, 1, 50);
+y = linspace(0, 1, 50);
+[X, Y] = meshgrid(x, y);
+Z = 6 * sin(2*pi*X) .* cos(1.5*pi*Y) .* (1 - X.^2) .* Y .* (1 - Y);
+
+% а) Прозрачная каркасная поверхность
+figure;
+surf(X, Y, Z, 'FaceAlpha', 0.7, 'EdgeColor', 'k');
+xlabel('x'); ylabel('y'); zlabel('z');
+title('Прозрачная каркасная поверхность');
+grid on;
+
+% б) Каждая клетка залита цветом по значению в углах
+figure;
+surf(X, Y, Z, 'FaceColor', 'flat');
+xlabel('x'); ylabel('y'); zlabel('z');
+title('Заливка по углам клетки');
+colorbar;
+
+% в) Плавная заливка цветом
+figure;
+surf(X, Y, Z, 'FaceColor', 'interp');
+xlabel('x'); ylabel('y'); zlabel('z');
+title('Плавная заливка цветом');
+colorbar;
+
+% г) Столбик соответствия цвета значению
+figure;
+surf(X, Y, Z, 'FaceColor', 'interp');
+colorbar;
+title('Поверхность с цветовой шкалой');
+% 9. Линии уровня от 0 до 0.5 с шагом 0.01
+levels = 0:0.01:0.5;
+figure;
+contour(X, Y, Z, levels);
+xlabel('x'); ylabel('y');
+title('Линии уровня функции z(x,y)');
+colorbar;
+grid on;
